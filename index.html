@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceBomp Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>🎯 TBO FaceBomp 🎯</h1>
+
+    <div class="controls">
+        <button id="start-btn">Start Game</button>
+        <div class="score">Score: <span id="score">0</span></div>
+        <div class="timer">Time: <span id="time">30</span>s</div>
+    </div>
+
+    <div id="game-board" class="game-board">
+        <div class="hole"><img src="/DQ.jpg" alt="Face" class="face"></div>
+        <div class="hole"><img src="/DQ.jpg" alt="Face" class="face"></div>
+        <div class="hole"><img src="/DQ.jpg" alt="Face" class="face"></div>
+        <div class="hole"><img src="/DQ.jpg" alt="Face" class="face"></div>
+        <div class="hole"><img src="/DQ.jpg" alt="Face" class="face"></div>
+        <div class="hole"><img src="/DQ.jpg" alt="Face" class="face"></div>
+    </div>
+    <audio id="bomp-sound" src="/kick.mp3" preload="auto"></audio>
+
+
+    <div id="final-message" class="final-message"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

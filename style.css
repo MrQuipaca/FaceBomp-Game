@@ -1,0 +1,148 @@
+/* ===============================
+   FaceBomp Game Styles (Responsive)
+   =============================== */
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0288d1, #01579b);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Title */
+h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    margin-bottom: 20px;
+    text-align: center;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Controls Section */
+.controls {
+    display: flex;
+    gap: clamp(10px, 2vw, 20px);
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: clamp(10px, 2vw, 15px) clamp(15px, 4vw, 25px);
+    border-radius: 50px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+button {
+    background-color: #03a9f4;
+    border: none;
+    color: #fff;
+    padding: clamp(8px, 1.5vw, 12px) clamp(16px, 3vw, 25px);
+    border-radius: 30px;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+button:hover {
+    background-color: #0288d1;
+    transform: scale(1.05);
+}
+
+.score,
+.timer {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    font-weight: 600;
+}
+
+/* Game Board Grid */
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(90px, 150px));
+    grid-gap: clamp(15px, 3vw, 30px);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Holes */
+.hole {
+    position: relative;
+    width: clamp(90px, 12vw, 150px);
+    height: clamp(90px, 12vw, 150px);
+    background: radial-gradient(circle, #81d4fa, #01579b);
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Faces */
+.face {
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s ease;
+}
+
+.face:hover {
+    cursor: pointer;
+    border: 5px black solid;
+}
+
+/* Active (popped-up) state */
+.hole.active .face {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Final Message */
+.final-message {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    margin-top: 25px;
+    color: #ffeb3b;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    font-weight: bold;
+    text-align: center;
+}
+
+/* ====================================
+   MOBILE OPTIMIZATION
+==================================== */
+@media (max-width: 600px) {
+    .game-board {
+        grid-template-columns: repeat(2, minmax(90px, 140px));
+    }
+
+    .controls {
+        flex-direction: column;
+        border-radius: 25px;
+        padding: 15px;
+    }
+
+    .face:hover {
+        border-width: 3px;
+    }
+}
+
+/* ====================================
+   TABLET OPTIMIZATION
+==================================== */
+@media (max-width: 900px) {
+    .game-board {
+        grid-template-columns: repeat(3, minmax(100px, 150px));
+    }
+}
